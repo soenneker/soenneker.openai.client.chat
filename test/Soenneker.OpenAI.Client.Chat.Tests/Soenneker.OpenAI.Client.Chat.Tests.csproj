@@ -21,8 +21,8 @@
 
     <ItemGroup>
         <PackageReference Include="Soenneker.Utils.Test" Version="11.0.350" />
-        <PackageReference Include="Soenneker.Tests.HostedUnit" Version="11.0.416" />
-    <PackageReference Include="TUnit" Version="1.90.2" /></ItemGroup>
+        <PackageReference Include="Soenneker.Tests.HostedUnit" Version="11.0.417" />
+    <PackageReference Include="TUnit" Version="1.90.3" /></ItemGroup>
 
     <ItemGroup>
         <ProjectReference Include="..\..\src\Soenneker.OpenAI.Client.Chat\Soenneker.OpenAI.Client.Chat.csproj" />
