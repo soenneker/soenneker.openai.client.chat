@@ -25,7 +25,8 @@ public sealed class OpenAIChatClient : IOpenAIChatClient
     {
         _logger = logger;
         _configuration = configuration;
-        _client = new AsyncSingleton<ChatClient>(CreateClient);
+        _client = new AsyncSingleton<ChatClient>(this,
+            static (state, _) => new ValueTask<ChatClient>(((OpenAIChatClient)state).CreateClient()));
     }
 
     private ChatClient CreateClient()
