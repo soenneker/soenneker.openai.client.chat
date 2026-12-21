@@ -1,3 +1,4 @@
+using System;
 using Soenneker.OpenAI.Client.Chat.Abstract;
 using System.Threading.Tasks;
 using System.Threading;
@@ -14,6 +15,9 @@ namespace Soenneker.OpenAI.Client.Chat;
 
 public sealed class OpenAIChatClient : IOpenAIChatClient
 {
+    private static readonly Action<ILogger, string?, Exception?> _logCreating =
+        LoggerMessage.Define<string?>(LogLevel.Debug, default, "Creating OpenAI client with model ({model}) ...");
+
     private readonly AsyncSingleton<ChatClient> _client;
     private readonly ILogger<ChatClient> _logger;
     private readonly IConfiguration _configuration;
@@ -32,13 +36,9 @@ public sealed class OpenAIChatClient : IOpenAIChatClient
     private ChatClient CreateClient()
     {
         var apiKey = _configuration.GetStringStrict("OpenAI:ApiKey");
-        var model = _configuration.GetValue<string?>("OpenAI:Model");
+        string? model = string.IsNullOrEmpty(_model) ? _configuration["OpenAI:Model"] : _model;
 
-        if (!string.IsNullOrEmpty(_model))
-            model = _model;
-
-        if (_logger.IsEnabled(LogLevel.Debug))
-            _logger.LogDebug("Creating OpenAI client with model ({model}) ...", model);
+        _logCreating(_logger, model, null);
 
         if (string.IsNullOrEmpty(model))
         {
