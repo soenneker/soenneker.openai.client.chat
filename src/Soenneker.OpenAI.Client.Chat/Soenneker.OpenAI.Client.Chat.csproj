@@ -48,7 +48,7 @@
 
     <ItemGroup>
         <PackageReference Include="OpenAI" Version="2.15.0" />
-        <PackageReference Include="Soenneker.Extensions.Configuration" Version="11.0.924" />
+        <PackageReference Include="Soenneker.Extensions.Configuration" Version="11.0.925" />
         <PackageReference Include="Soenneker.Utils.AsyncSingleton" Version="11.0.926" />
     </ItemGroup>
 </Project>
